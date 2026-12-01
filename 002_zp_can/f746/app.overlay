@@ -1,0 +1,70 @@
+&spi1 {
+    status = "disabled";
+};
+
+&timers1 {
+    status = "disabled";
+};
+
+&i2c1 {
+    status = "disabled";
+};
+
+&i2c2 {
+    status = "disabled";
+};
+
+&usart2 {
+    status = "disabled";
+};
+
+&usart3 {
+    status = "disabled";
+};
+
+&usart6 {
+    status = "disabled";
+};
+
+&adc1 {
+    status = "disabled";
+};
+
+&dac1 {
+    status = "disabled";
+};
+
+&mac {
+    status = "disabled";
+};
+
+&mdio {
+    status = "disabled";
+};
+
+&pwm1 {
+    status = "disabled";
+};
+
+&adc123_common {
+    status = "disabled";
+};
+
+&zephyr_udc0 {
+    status = "okay";
+
+    usb_cdc: usb {
+       compatible = "zephyr,cdc-acm-uart";
+    };
+};
+
+/{
+    chosen {
+        zephyr,console = &usb_cdc;
+    };
+};
+
+&can1 {
+    status = "okay";
+    bitrate = <500000>;
+};

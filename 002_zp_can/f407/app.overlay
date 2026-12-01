@@ -1,0 +1,100 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/pwm/pwm.h>
+
+&i2s3 {
+    status = "disabled";
+};
+
+&i2c1 {
+    status = "disabled";
+};
+
+&adc1 {
+    status = "disabled";
+};
+
+&timers2 {
+    status = "disabled";
+};
+
+&can2 {
+    status = "disabled";
+};
+
+&adc123_common {
+	status = "disabled";
+};
+
+&usbotg_fs {
+	status = "disabled";
+};
+
+&usart2 {
+	status = "disabled";
+};
+
+&spi1 {
+    status = "okay";
+    pinctrl-0 = <&spi1_sck_pa5 &spi1_miso_pa6 &spi1_mosi_pa7>;
+    pinctrl-names = "default";
+    cs-gpios = <&gpioe 3 GPIO_ACTIVE_LOW>;
+
+    lis3dsh: lis3dsh@0 {
+        compatible = "st,lis3dsh";
+        reg = <0>;
+        spi-max-frequency = <1000000>;
+    };
+};
+
+&can1 {
+    pinctrl-0 = <&can1_rx_pb8 &can1_tx_pb9>;
+    pinctrl-names = "default";
+    status = "okay";
+    bitrate = <500000>;    
+};
+
+&pwm4 {
+    pinctrl-0 = <&tim4_ch1_pd12 &tim4_ch2_pd13 &tim4_ch3_pd14>;
+    pinctrl-names = "default";
+    status = "okay";
+};
+
+&orange_pwm_led {
+    pwms = <&pwm4 2 PWM_USEC(1000) PWM_POLARITY_NORMAL>;
+};
+
+&green_pwm_led {
+    pwms = <&pwm4 1 PWM_USEC(1000) PWM_POLARITY_NORMAL>;
+};
+
+&red_pwm_led {
+    pwms = <&pwm4 3 PWM_USEC(1000) PWM_POLARITY_NORMAL>;
+};
+
+&blue_pwm_led {
+    status = "disabled";
+};
+
+/ {
+    aliases {
+    sensor-controller = &lis3dsh;
+    distance-sensor = &hcsr04;
+    blue-led = &blue_led_6;
+    };
+};
+
+/ {
+    chosen {
+        zephyr,canbus = &can1;
+    };
+};
+
+/ {
+    hcsr04: hcsr04 {
+        compatible = "hc-sr04";
+        trigger-gpios = <&gpioc 0 GPIO_ACTIVE_HIGH>;
+        echo-gpios = <&gpioc 1 GPIO_ACTIVE_HIGH>;
+        status = "okay";
+        echo-timeout-ms = <40>;//orjinal projeyle aynı olması adına yapılan değişiklilerden biri. yaml dosyasında default 10ms.
+    };
+};

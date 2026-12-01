@@ -1,0 +1,3 @@
+compatible: "st,lis3dsh"
+include: spi-device.yaml
+description : olmadiginda build error veriyor diye yaziyorum yoksa herkes ne oldugunun farkinda
